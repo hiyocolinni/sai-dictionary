@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>사이 間 | 한일 언어문화 사전</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #f8f6f1;
+  color: #292820;
+  font-family: Arial, "Noto Sans KR", sans-serif;
+}
+header {
+  padding: 55px 20px 35px;
+  text-align: center;
+  background: #eeeae0;
+}
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: #898477;
+}
+h1 {
+  font-family: Georgia, serif;
+  font-size: 55px;
+  font-weight: 400;
+  margin: 15px 0;
+}
+.subtitle { color: #777267; font-size: 14px; }
+main { max-width: 850px; margin: 35px auto; padding: 0 20px; }
+.search {
+  width: 100%;
+  padding: 18px;
+  border: 1px solid #d9d4c8;
+  border-radius: 8px;
+  background: white;
+  font-size: 16px;
+  outline: none;
+}
+.search:focus { border-color: #77705f; }
+.controls {
+  display: flex;
+  gap: 10px;
+  margin: 15px 0 30px;
+  flex-wrap: wrap;
+}
+select {
+  padding: 11px;
+  border: 1px solid #d9d4c8;
+  background: white;
+  border-radius: 6px;
+  color: #514d43;
+}
+.count { color: #898477; font-size: 12px; margin-bottom: 15px; }
+.card {
+  background: white;
+  border: 1px solid #e6e1d7;
+  border-radius: 9px;
+  padding: 22px;
+  margin-bottom: 14px;
+}
+.meta { color: #918979; font-size: 12px; }
+.word { font-size: 27px; font-weight: 600; margin: 12px 0 5px; }
+.meaning { color: #625e54; line-height: 1.7; }
+.equivalent {
+  background: #f7f5f0;
+  padding: 12px;
+  margin-top: 15px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+details { margin-top: 17px; border-top: 1px solid #eeeae3; padding-top: 13px; }
+summary { cursor: pointer; font-size: 13px; color: #706958; }
+.detail { font-size: 14px; line-height: 1.8; color: #555147; }
+.detail b { color: #292820; }
+.empty { text-align: center; padding: 55px 10px; color: #898477; }
+footer { text-align: center; padding: 35px; color: #999285; font-size: 11px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">KOREAN × JAPANESE</div>
+  <h1>사이 間</h1>
+  <div class="subtitle">언어와 언어 사이, 번역되지 않는 의미를 찾다.</div>
+</header>
+
+<main>
+  <input
+    class="search"
+    id="search"
+    type="search"
+    placeholder="한국어 또는 일본어 표현을 검색하세요."
+    oninput="render()"
+  >
+
+  <div class="controls">
+    <select id="category" onchange="render()">
+      <option value="전체">전체 카테고리</option>
+      <option value="감정과 정서">감정과 정서</option>
+      <option value="사회와 관계">사회와 관계</option>
+      <option value="생활과 문화">생활과 문화</option>
+      <option value="관용 표현">관용 표현</option>
+    </select>
+    <select id="language" onchange="render()">
+      <option value="전체">전체 언어</option>
+      <option value="한국어">한국어</option>
+      <option value="일본어">일본어</option>
+    </select>
+  </div>
+
+  <div class="count" id="count"></div>
+  <section id="results"></section>
+</main>
+
+<footer>
+  SAI 間 · KOREAN-JAPANESE LINGUISTIC DICTIONARY
+</footer>
+
+<script>
+// 새로운 표현은 아래 목록에 추가하면 됩니다.
+const dictionary = [
+{
+word:"눈치",
+language:"한국어",
+category:"사회와 관계",
+meaning:"상대방의 감정이나 상황, 의도를 파악하는 능력.",
+equivalent:"空気を読む · 察しがいい",
+difference:"한국어의 눈치는 상대방의 감정이나 의도를 알아차리는 능력까지 포함할 수 있다. 空気を読む는 주변의 분위기나 상황을 읽는다는 의미에 초점을 둔다.",
+context:"인간관계, 일상 대화",
+ko:"눈치가 정말 빠르네.",
+ja:"察しがいいね。"
+},
+{
+word:"お疲れ様",
+language:"일본어",
+category:"사회와 관계",
+meaning:"상대방의 수고를 인정하거나 인사할 때 사용하는 표현.",
+equivalent:"수고하셨습니다 · 고생하셨습니다",
+difference:"일본어에서는 업무를 마친 뒤뿐 아니라 일상적인 만남과 연락에서도 인사처럼 사용된다. 한국어에서는 상황에 따라 자연스러운 표현이 달라진다.",
+context:"학교, 직장, 일상",
+ko:"오늘도 수고하셨습니다.",
+ja:"今日もお疲れ様でした。"
+},
+{
+word:"정",
+language:"한국어",
+category:"감정과 정서",
+meaning:"사람이나 사물과 오랜 시간 관계를 맺으며 형성되는 애착과 유대감.",
+equivalent:"愛着 · 情愛 등",
+difference:"일본어의 개별 단어로 일부 의미를 전달할 수 있지만 한국어의 정이 가진 관계의 깊이와 다양한 감정을 하나의 표현으로 모두 전달하기는 어렵다.",
+context:"가족, 친구, 인간관계",
+ko:"오래 지내다 보니 정이 들었다.",
+ja:"長く付き合ううちに愛着が湧いた。"
+},
+{
+word:"懐かしい",
+language:"일본어",
+category:"감정과 정서",
+meaning:"과거의 기억이나 경험을 떠올리며 느끼는 그리움과 반가움.",
+equivalent:"그립다 · 옛날 생각이 난다",
+difference:"일본어에서는 하나의 형용사로 표현할 수 있지만 한국어에서는 상황에 따라 여러 표현으로 나누어 번역한다.",
+context:"추억, 재회, 과거 회상",
+ko:"정말 옛날 생각난다.",
+ja:"本当に懐かしいね。"
+}
+];
+
+function render() {
+  const query = document.getElementById("search").value.trim().toLowerCase();
+  const category = document.getElementById("category").value;
+  const language = document.getElementById("language").value;
+
+  const filtered = dictionary.filter(item => {
+    const text = [
+      item.word, item.language, item.category,
+      item.meaning, item.equivalent, item.difference,
+      item.context, item.ko, item.ja
+    ].join(" ").toLowerCase();
+
+    return text.includes(query) &&
+      (category === "전체" || item.category === category) &&
+      (language === "전체" || item.language === language);
+  });
+
+  document.getElementById("count").textContent =
+    "검색 결과 " + filtered.length + "개";
+
+  const results = document.getElementById("results");
+
+  if (filtered.length === 0) {
+    results.innerHTML = '<div class="empty">검색 결과가 없습니다.<br>다른 표현을 검색해 보세요.</div>';
+    return;
+  }
+
+  results.innerHTML = filtered.map(item => `
+    <article class="card">
+      <div class="meta">${item.language} · ${item.category}</div>
+      <div class="word">${item.word}</div>
+      <div class="meaning">${item.meaning}</div>
+      <div class="equivalent">
+        <b>가까운 대응 표현</b><br>${item.equivalent}
+      </div>
+      <details>
+        <summary>표현의 차이와 예문 자세히 보기</summary>
+        <div class="detail">
+          <p><b>의미의 차이</b><br>${item.difference}</p>
+          <p><b>사용 상황</b><br>${item.context}</p>
+          <p><b>한국어 예문</b><br>${item.ko}</p>
+          <p><b>일본어 예문</b><br>${item.ja}</p>
+        </div>
+      </details>
+    </article>
+  `).join("");
+}
+
+render();
+</script>
+</body>
+</html>
