@@ -4,220 +4,228 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>사이 間 | 한일 언어문화 사전</title>
+<meta name="theme-color" content="#fff3a9">
+<title>にほんごと あいだ | 한일 언어문화 디지털 사전</title>
 <style>
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  background: #f8f6f1;
-  color: #292820;
-  font-family: Arial, "Noto Sans KR", sans-serif;
+@import url('https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap');
+
+:root{
+  --butter:#fff3a9; --cream:#fffbe0; --pink:#f6c4df; --pink-soft:#fff0f6;
+  --sage:#b8d0a5; --sage-dark:#718b62; --brown:#9b795b; --ink:#705b49;
+  --blue:#dceafa; --white:#fffefa;
 }
-header {
-  padding: 55px 20px 35px;
-  text-align: center;
-  background: #eeeae0;
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--ink); font-family:'Gowun Dodum',sans-serif;
+  background-color:#fff8cf;
+  background-image:radial-gradient(circle,rgba(255,255,255,.95) 2px,transparent 2.8px);
+  background-size:28px 28px;
 }
-.eyebrow {
-  font-size: 11px;
-  letter-spacing: 4px;
-  color: #898477;
+button,input{font:inherit}
+button{cursor:pointer}
+.page{max-width:1000px;margin:0 auto;min-height:100vh;background:var(--cream);overflow:hidden;box-shadow:0 8px 35px #a88b5520}
+.cover-image{
+  display:block;
+  width:100%;
+  height:auto;
+  object-fit:cover;
+  border-bottom:5px solid #fff7c9;
 }
-h1 {
-  font-family: Georgia, serif;
-  font-size: 55px;
-  font-weight: 400;
-  margin: 15px 0;
+main{padding:34px clamp(18px,5vw,55px) 50px}
+.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:26px}
+.note{padding:22px 24px;line-height:1.85;font-size:14px;box-shadow:3px 4px 0 #e8d9b8}
+.note h2{font-family:'Jua',sans-serif;font-size:20px;margin:0 0 8px;color:#9a7858}
+.note.pink{background:var(--pink-soft);transform:rotate(1deg)}
+.note.blue{background:var(--blue);transform:rotate(-.6deg)}
+.note.yellow{background:#fff5c6}
+.section-heading{text-align:center;margin:38px 0 20px}
+.section-heading h2{font-family:'Jua',sans-serif;color:#819c70;font-size:27px;margin:0 0 6px}
+.section-heading p{font-size:13px;color:#a58a6b;margin:0}
+.controls{background:#fff8d5;border:2px dashed #e7d69a;border-radius:22px;padding:18px;margin-bottom:20px}
+.tabs{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.tab{border:0;border-radius:30px;padding:11px 20px;background:#f4d7e7;color:#946e83;font-family:'Jua',sans-serif;transition:.2s}
+.tab.active{background:#8da981;color:white;box-shadow:0 3px 0 #6f8a63}
+.search-wrap{position:relative}
+.search-wrap span{position:absolute;left:15px;top:50%;transform:translateY(-50%);font-size:18px}
+#search{width:100%;border:2px solid #eee1b9;border-radius:15px;background:white;padding:14px 15px 14px 44px;outline:none;color:var(--ink)}
+#search:focus{border-color:#b7cda5;box-shadow:0 0 0 3px #b7cda533}
+.count{text-align:right;font-size:12px;color:#a58a6b;margin:10px 4px 0}
+.word-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.word-card{position:relative;background:var(--white);border:2px solid #f3e9ca;border-radius:18px;padding:19px 20px;box-shadow:0 4px 0 #eadfbe;transition:transform .18s,box-shadow .18s}
+.word-card:hover{transform:translateY(-3px);box-shadow:0 7px 0 #eadfbe}
+.word-card:after{content:"✿";position:absolute;right:14px;top:10px;color:#eab8d2;font-size:17px}
+.word-type{font-size:11px;color:#b19a7e;letter-spacing:.08em;margin-bottom:6px}
+.word-card h3{font-family:'Jua',sans-serif;font-size:23px;color:#819b72;margin:0 24px 11px 0;overflow-wrap:anywhere}
+.meaning-label,.translation-label{font-size:11px;color:#b49a7c;margin:10px 0 3px}
+.meaning{font-size:14px;line-height:1.75;margin:0}
+.translation{display:inline-block;margin-top:5px;padding:7px 11px;background:#fff0f6;border-radius:10px;color:#9b7187;font-size:13px;line-height:1.55}
+.empty{grid-column:1/-1;text-align:center;padding:45px 15px;color:#aa967b;background:#fffefa;border-radius:18px}
+.bottom-note{margin:38px auto 20px;max-width:720px;text-align:center;background:#dceafa;padding:20px;border-radius:4px;line-height:1.8;font-size:13px;color:#8d7965}
+.footer{text-align:center;padding:18px 15px 35px;color:#b29a7c;font-size:12px}
+.footer-pig{font-size:24px}
+@media(max-width:650px){
+ .intro-grid,.word-list{grid-template-columns:1fr}
+ .note{padding:18px}
+ main{padding-top:25px}
+ .word-card{padding:17px}
 }
-.subtitle { color: #777267; font-size: 14px; }
-main { max-width: 850px; margin: 35px auto; padding: 0 20px; }
-.search {
-  width: 100%;
-  padding: 18px;
-  border: 1px solid #d9d4c8;
-  border-radius: 8px;
-  background: white;
-  font-size: 16px;
-  outline: none;
-}
-.search:focus { border-color: #77705f; }
-.controls {
-  display: flex;
-  gap: 10px;
-  margin: 15px 0 30px;
-  flex-wrap: wrap;
-}
-select {
-  padding: 11px;
-  border: 1px solid #d9d4c8;
-  background: white;
-  border-radius: 6px;
-  color: #514d43;
-}
-.count { color: #898477; font-size: 12px; margin-bottom: 15px; }
-.card {
-  background: white;
-  border: 1px solid #e6e1d7;
-  border-radius: 9px;
-  padding: 22px;
-  margin-bottom: 14px;
-}
-.meta { color: #918979; font-size: 12px; }
-.word { font-size: 27px; font-weight: 600; margin: 12px 0 5px; }
-.meaning { color: #625e54; line-height: 1.7; }
-.equivalent {
-  background: #f7f5f0;
-  padding: 12px;
-  margin-top: 15px;
-  border-radius: 6px;
-  font-size: 14px;
-}
-details { margin-top: 17px; border-top: 1px solid #eeeae3; padding-top: 13px; }
-summary { cursor: pointer; font-size: 13px; color: #706958; }
-.detail { font-size: 14px; line-height: 1.8; color: #555147; }
-.detail b { color: #292820; }
-.empty { text-align: center; padding: 55px 10px; color: #898477; }
-footer { text-align: center; padding: 35px; color: #999285; font-size: 11px; }
 </style>
 </head>
 <body>
+<div class="page">
+  <header>
+    <img class="cover-image" src="cover.webp" alt="한일 언어문화 디지털 사전 표지">
+  </header>
 
-<header>
-  <div class="eyebrow">KOREAN × JAPANESE</div>
-  <h1>사이 間</h1>
-  <div class="subtitle">언어와 언어 사이, 번역되지 않는 의미를 찾다.</div>
-</header>
+  <main>
+    <section class="intro-grid">
+      <div class="note yellow">
+        <h2>말 그대로 옮길 수 있을까?</h2>
+        한국어에는 한 단어로 설명하기 어려운 감정과 표현이 있어요.<br>
+        정 · 눈치 · 서운하다 · 한<br>
+        이 말들을 일본어로 표현한다면?
+      </div>
+      <div class="note pink">
+        <h2>서로 다른 언어, 닮은 마음</h2>
+        한국어와 일본어는 비슷해 보이지만,<br>
+        서로 다른 문화와 정서를 담고 있습니다.<br><br>
+        이 디지털 사전은 완전히 번역되지 않는 단어들을 찾아, 각 언어에 담긴 의미와 감정을 비교하고 그에 어울리는 표현을 찾아가는 프로젝트입니다!
+      </div>
+    </section>
 
-<main>
-  <input
-    class="search"
-    id="search"
-    type="search"
-    placeholder="한국어 또는 일본어 표현을 검색하세요."
-    oninput="render()"
-  >
+    <section class="section-heading">
+      <h2>마음에 담긴 단어를 찾아보세요</h2>
+      <p>단어를 검색하거나 번역 방향을 선택할 수 있어요.</p>
+    </section>
 
-  <div class="controls">
-    <select id="category" onchange="render()">
-      <option value="전체">전체 카테고리</option>
-      <option value="감정과 정서">감정과 정서</option>
-      <option value="사회와 관계">사회와 관계</option>
-      <option value="생활과 문화">생활과 문화</option>
-      <option value="관용 표현">관용 표현</option>
-    </select>
-    <select id="language" onchange="render()">
-      <option value="전체">전체 언어</option>
-      <option value="한국어">한국어</option>
-      <option value="일본어">일본어</option>
-    </select>
-  </div>
+    <section class="controls">
+      <div class="tabs">
+        <button class="tab active" id="jpTab" type="button">日本語 → 한국어</button>
+        <button class="tab" id="krTab" type="button">한국어 → 日本語</button>
+      </div>
+      <div class="search-wrap">
+        <span>🔎</span>
+        <input id="search" type="search" placeholder="단어를 검색해 보세요..." autocomplete="off">
+      </div>
+      <div class="count" id="count"></div>
+    </section>
 
-  <div class="count" id="count"></div>
-  <section id="results"></section>
-</main>
+    <section class="word-list" id="wordList" aria-live="polite"></section>
 
-<footer>
-  SAI 間 · KOREAN-JAPANESE LINGUISTIC DICTIONARY
-</footer>
+    <div class="bottom-note">
+      더 나아가, 더 적절한 표현을 찾아가기 위해 여러분의 다양한 의견과 피드백도 기다리고 있습니다.<br>
+      누구나 쉽고 편하게 이용할 수 있는 디지털 사전이니, 부담 없이 둘러보고 여러 표현을 찾아보세요!
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-pig">🌼 🧁 🌼</div>
+    한일 언어문화 디지털 사전 · にほんごと あいだ
+  </footer>
+</div>
 
 <script>
-// 새로운 표현은 아래 목록에 추가하면 됩니다.
-const dictionary = [
-{
-word:"눈치",
-language:"한국어",
-category:"사회와 관계",
-meaning:"상대방의 감정이나 상황, 의도를 파악하는 능력.",
-equivalent:"空気を読む · 察しがいい",
-difference:"한국어의 눈치는 상대방의 감정이나 의도를 알아차리는 능력까지 포함할 수 있다. 空気を読む는 주변의 분위기나 상황을 읽는다는 의미에 초점을 둔다.",
-context:"인간관계, 일상 대화",
-ko:"눈치가 정말 빠르네.",
-ja:"察しがいいね。"
-},
-{
-word:"お疲れ様",
-language:"일본어",
-category:"사회와 관계",
-meaning:"상대방의 수고를 인정하거나 인사할 때 사용하는 표현.",
-equivalent:"수고하셨습니다 · 고생하셨습니다",
-difference:"일본어에서는 업무를 마친 뒤뿐 아니라 일상적인 만남과 연락에서도 인사처럼 사용된다. 한국어에서는 상황에 따라 자연스러운 표현이 달라진다.",
-context:"학교, 직장, 일상",
-ko:"오늘도 수고하셨습니다.",
-ja:"今日もお疲れ様でした。"
-},
-{
-word:"정",
-language:"한국어",
-category:"감정과 정서",
-meaning:"사람이나 사물과 오랜 시간 관계를 맺으며 형성되는 애착과 유대감.",
-equivalent:"愛着 · 情愛 등",
-difference:"일본어의 개별 단어로 일부 의미를 전달할 수 있지만 한국어의 정이 가진 관계의 깊이와 다양한 감정을 하나의 표현으로 모두 전달하기는 어렵다.",
-context:"가족, 친구, 인간관계",
-ko:"오래 지내다 보니 정이 들었다.",
-ja:"長く付き合ううちに愛着が湧いた。"
-},
-{
-word:"懐かしい",
-language:"일본어",
-category:"감정과 정서",
-meaning:"과거의 기억이나 경험을 떠올리며 느끼는 그리움과 반가움.",
-equivalent:"그립다 · 옛날 생각이 난다",
-difference:"일본어에서는 하나의 형용사로 표현할 수 있지만 한국어에서는 상황에 따라 여러 표현으로 나누어 번역한다.",
-context:"추억, 재회, 과거 회상",
-ko:"정말 옛날 생각난다.",
-ja:"本当に懐かしいね。"
-}
+"use strict";
+
+const japaneseWords = [
+  ["あとのまつり", "이미 기회를 놓쳐 뒤늦게 후회해도 소용없는 상황", "때늦은 후회, 엎질러진 물"],
+  ["ありがためいわく", "호의로 베푼 행동이 오히려 받는 사람에게 부담이나 불편함이 되는 상황", "부담스러운 호의, 과잉친절"],
+  ["うらしまたろうげんしょう", "오랜 시간이 지난 뒤 돌아왔을 때 주변 세상이 크게 변해 있는 상황", "격세지감"],
+  ["おとなのたいおう", "감정적으로 반응하기보다 성숙하고 침착하게 상황에 대처하는 태도", "의연함, 성숙한 대처"],
+  ["こもれび", "나뭇잎 사이로 스며드는 햇빛과 그늘이 어우러져 만들어 내는 고요하고 서정적인 풍경", "빛그늘"],
+  ["ごがつびょう", "새로운 환경에 적응하는 과정에서 긴장과 피로가 쌓여 의욕이 떨어지고 무기력해지는 현상", "새 출발 증후군"],
+  ["だんしゃり", "불필요한 물건을 끊고, 버리고, 소유에 대한 집착에서 벗어나려는 생활 방식", "비움, 무소유의 정신"],
+  ["たべあるき", "여러 장소를 돌아다니며 다양한 음식을 맛보는 것", "먹거리 탐방"],
+  ["つんどく", "책을 사거나 모으기만 하고 읽지 않은 채 쌓아두는 것", "책 쌓아두기, 독서 미루기"],
+  ["なつかしい", "과거의 사람이나 경험, 풍경을 떠올릴 때 느끼는 따뜻하고 애틋한 그리움", "향수, 애틋함"],
+  ["はらおち", "어떤 설명이나 생각이 마음속 깊이 납득되고 받아들여지는 상태", "깊은 납득, 체득"],
+  ["はらをくくる", "어떤 일을 하기로 굳게 결심하고 그에 따르는 결과나 위험까지 받아들일 각오를 하는 것", "각오, 사생결단"],
+  ["ほうがんびいき", "약하거나 불리한 처지에 있는 사람에게 연민을 느끼고 그 사람의 편을 들어 주는 마음", "측은지심"],
+  ["もったいない", "가치 있는 물건이나 기회, 재능 등이 제대로 활용되지 못하고 낭비되는 것을 아깝게 여기는 마음", "아까움"],
+  ["もののあわれ", "아름다운 순간과 존재도 언젠가는 사라진다는 사실에서 느끼는 애틋하고 서정적인 감정", "애상, 애상미"],
+  ["わびさび", "낡음과 불완전함, 소박함 속에서도 아름다움을 발견하는 일본의 미적 감각", "소박미"],
+  ["つんどく", "책을 사거나 모으기만 하고 읽지 않은 채 쌓아두는 것", "독서 적체, 책 사재기"],
+  ["はらおち", "어떤 설명이나 생각이 머리로만 이해되는 게 아니라, 마음속 깊이 납득되고 받아들여지는 상태", "체득"]
 ];
 
-function render() {
-  const query = document.getElementById("search").value.trim().toLowerCase();
-  const category = document.getElementById("category").value;
-  const language = document.getElementById("language").value;
+const koreanWords = [
+  ["갑분싸", "갑자기 분위기가 싸해짐", "しずまり (정적)"],
+  ["눈치", "상대의 감정과 주변 분위기를 알아차리는 능력", "くうきをよむ (분위기를 읽다)"],
+  ["눈물겹다", "감정이 북받쳐 눈물이 날 만큼 애틋하거나 감동적이다.", "ほどけないおもい"],
+  ["서글프다", "마음이 쓸쓸하고 슬프며 허전하다.", "こころにのこるさびしさ(마음에 남는 쓸쓸함)"],
+  ["서럽다", "억울하거나 외롭고 슬퍼서 마음이 아프다.", "くやしい(분하다)"],
+  ["서운하다", "단순히 슬프거나 화난 것과 달리, 상대에게 기대했던 마음이 충족되지 않았을 때 느끼는 감정.", "こころのすきま (마음의 빈자리)"],
+  ["썸 타다", "연애를 시작하기 전의 미묘한 감정과 관계를 나타내는 표현.", "きになるあいだ (신경쓰는 사이)"],
+  ["속 시원하다", "마음에 걸리던 문제가 해결되거나 답답함이 사라져 통쾌함", "せいせいする(후련하다)"],
+  ["애매하다", "명확하지 않고 이도 저도 아니다", "どっちつかず (이도저도 아닌)"],
+  ["애석함", "슬프고 아깝다", "ざんねんさ (아쉬움)"],
+  ["억울하다", "부당한 일을 당해 분하고 원통하다", "こころのくやみ(마음속의 원통함)"],
+  ["인싸", "어떤 집단의 중심에서 자연스럽게 어울리는 사람.", "かおがひろい (얼굴이 넓다-> 아는 사람이 많고 여러 분야에 걸쳐 폭넓은 인맥을 가진 상태)"],
+  ["정", "단순한 사랑이나 호감이 아니라 오랜 관계와 경험을 통해 쌓이는 애착과 유대감.", "きずな (유대)"],
+  ["한", "오랫동안 풀리지 못한 억울함, 원망, 슬픔 등이 마음속에 깊이 맺힌 감정.", "ほどけないおもい (풀리지 않는 마음)"],
+  ["흥", "신명 나고 즐거운 감정이 자연스럽게 솟아오르는 상태", "ねっき(열기)"],
+  ["속 시원하다", "마음에 걸리던 문제가 해결되거나 답답함이 사라져 통쾌함", "せいせいする(후련하다)"],
+  ["흥", "신명 나고 즐거운 감정이 자연스럽게 솟아오르는 상태", "ねっき(열기)"],
+  ["서럽다", "억울하거나 외롭고 슬퍼서 마음이 아프다.", "くやしい(분하다)"],
+  ["애석함", "슬프고 아깝다", "ざんねんさ (아쉬움)"]
+];
 
-  const filtered = dictionary.filter(item => {
-    const text = [
-      item.word, item.language, item.category,
-      item.meaning, item.equivalent, item.difference,
-      item.context, item.ko, item.ja
-    ].join(" ").toLowerCase();
+let currentDirection = "jp";
+const searchInput = document.getElementById("search");
+const wordList = document.getElementById("wordList");
+const count = document.getElementById("count");
 
-    return text.includes(query) &&
-      (category === "전체" || item.category === category) &&
-      (language === "전체" || item.language === language);
-  });
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+  })[char]);
+}
 
-  document.getElementById("count").textContent =
-    "검색 결과 " + filtered.length + "개";
+function renderWords() {
+  const data = currentDirection === "jp" ? japaneseWords : koreanWords;
+  const keyword = searchInput.value.trim().toLocaleLowerCase();
+  const filtered = data.filter(item =>
+    item.join(" ").toLocaleLowerCase().includes(keyword)
+  );
 
-  const results = document.getElementById("results");
+  count.textContent = `총 ${filtered.length}개 표현`;
 
-  if (filtered.length === 0) {
-    results.innerHTML = '<div class="empty">검색 결과가 없습니다.<br>다른 표현을 검색해 보세요.</div>';
+  if (!filtered.length) {
+    wordList.innerHTML = '<div class="empty">앗! 검색 결과가 없어요. 다른 단어를 입력해 보세요. 🌷</div>';
     return;
   }
 
-  results.innerHTML = filtered.map(item => `
-    <article class="card">
-      <div class="meta">${item.language} · ${item.category}</div>
-      <div class="word">${item.word}</div>
-      <div class="meaning">${item.meaning}</div>
-      <div class="equivalent">
-        <b>가까운 대응 표현</b><br>${item.equivalent}
-      </div>
-      <details>
-        <summary>표현의 차이와 예문 자세히 보기</summary>
-        <div class="detail">
-          <p><b>의미의 차이</b><br>${item.difference}</p>
-          <p><b>사용 상황</b><br>${item.context}</p>
-          <p><b>한국어 예문</b><br>${item.ko}</p>
-          <p><b>일본어 예문</b><br>${item.ja}</p>
-        </div>
-      </details>
+  wordList.innerHTML = filtered.map(item => `
+    <article class="word-card">
+      <div class="word-type">${currentDirection === "jp" ? "일본어 표현" : "한국어 표현"}</div>
+      <h3>${escapeHTML(item[0])}</h3>
+      <div class="meaning-label">${currentDirection === "jp" ? "의미 및 설명" : "한국어의 의미"}</div>
+      <p class="meaning">${escapeHTML(item[1])}</p>
+      <div class="translation-label">${currentDirection === "jp" ? "한국어 번안어" : "일본어 번역 대체안"}</div>
+      <div class="translation">${escapeHTML(item[2])}</div>
     </article>
   `).join("");
 }
 
-render();
+document.getElementById("jpTab").addEventListener("click", () => {
+  currentDirection = "jp";
+  document.getElementById("jpTab").classList.add("active");
+  document.getElementById("krTab").classList.remove("active");
+  searchInput.value = "";
+  renderWords();
+});
+
+document.getElementById("krTab").addEventListener("click", () => {
+  currentDirection = "kr";
+  document.getElementById("krTab").classList.add("active");
+  document.getElementById("jpTab").classList.remove("active");
+  searchInput.value = "";
+  renderWords();
+});
+
+searchInput.addEventListener("input", renderWords);
+renderWords();
 </script>
 </body>
 </html>
